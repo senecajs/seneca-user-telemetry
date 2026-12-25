@@ -1,19 +1,21 @@
+// Run with: node trial/konsole-trial.js
+
 const Seneca = require('seneca')
 
-var si = Seneca({ legacy: { transport: false } })
-    //.test()
-    .use('promisify')
-    .use('entity')
-    .use('basic')
-    .use('user')
-    .use('..', {
-      dest:[
-        {name:'noop'},
-        {name:'konsole'}
-      ]
+Seneca()
+  .use('@seneca/entity')
+  .use('@seneca/user')
+  .use('../user-telemetry', {
+    dest: [{ name: 'noop' }, { name: 'konsole' }],
+  })
+  .ready(async function () {
+    await this.post('sys:user,register:user', {
+      name: 'Joe Bloggs',
+      email: 'joe.bloggs@example.com',
     })
-    .ready(async function() {
-      await this.post('role:user,cmd:register,name:Joe\x20Bloggs,email:joe.bloggs@example.com')
-      await this.post('role:user,cmd:login,email:joe.bloggs@example.com,auto:true')
+    await this.post('sys:user,login:user', {
+      email: 'joe.bloggs@example.com',
+      auto: true,
     })
-
+    await this.close()
+  })
