@@ -1,19 +1,17 @@
-
 module.exports = konsole
-
 
 function konsole(options) {
   return {
-    init: async function() {
-      return new Promise((resolve)=>{
-        setTimeout(()=>{
+    init: async function () {
+      return new Promise((resolve) => {
+        setTimeout(() => {
           console.log('KONSOLE INIT')
           resolve()
-        },100)
+        }, 100)
       })
     },
-    event: function() {
+    event: function () {
       console.log('KONSOLE EVENT', arguments)
-    }
+    },
   }
 }

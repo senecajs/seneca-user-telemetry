@@ -1,9 +1,7 @@
+module.exports = noop
 
-module.exports = konsole
-
-
-function konsole(options) {
+function noop(options) {
   return {
-    event: function() {}
+    event: function () {},
   }
 }

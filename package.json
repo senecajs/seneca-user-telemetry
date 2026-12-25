@@ -1,28 +1,31 @@
 {
   "name": "@seneca/user-telemetry",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "A Seneca plugin that provides basic user telemetry operations.",
   "main": "user-telemetry.js",
   "scripts": {
-    "test": "lab -v -L -P test -t 50",
+    "test": "node --test --experimental-test-coverage --test-coverage-include=user-telemetry.js --test-coverage-include=\"dest/**\" --test-coverage-lines=50 \"test/*.test.js\"",
     "doc": "seneca-doc",
-    "prettier": "prettier --write *.js lib/*.js bin/*.js test/*.js",
-    "coveralls": "lab -s -P test -r lcov | coveralls",
+    "prettier": "prettier --write *.js dest/*.js test/*.js trial/*.js",
     "clean": "rm -rf node_modules package-lock.json yarn.lock",
     "reset": "npm run clean && npm i && npm test",
-    "repo-tag": "REPO_VERSION=`node -e \"console.log(require('./package').version)\"` && echo TAG: v$REPO_VERSION && git commit -a -m v$REPO_VERSION && git push && git tag v$REPO_VERSION && git push --tags;",
-    "repo-publish": "npm run clean && npm i --registry http://registry.npmjs.org && npm run repo-publish-quick",
-    "repo-publish-quick": "npm run prettier && npm test && npm run repo-tag && npm publish --access public --registry=http://registry.npmjs.org"
+    "repo-tag": "REPO_VERSION=`node -e \"console.log(require('./package').version)\"` && echo TAG: v$REPO_VERSION && git commit -a --allow-empty -m v$REPO_VERSION && git push && git tag v$REPO_VERSION && git push --tags;",
+    "repo-publish": "npm run clean && npm i --registry=https://registry.npmjs.org && npm run repo-publish-quick",
+    "repo-publish-quick": "npm run prettier && npm test && npm run repo-tag && npm publish --access public --registry=https://registry.npmjs.org"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/voxgig/seneca-user-telemetry.git"
+    "url": "git+https://github.com/senecajs/seneca-user-telemetry.git"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "files": [
     "LICENSE",
-    "README.txt",
+    "README.md",
+    "CHANGES.md",
     "user-telemetry.js",
-    "user-telemetry-docs.js",
+    "user-telemetry-doc.js",
     "dest"
   ],
   "keywords": [
@@ -33,19 +36,24 @@
   "author": "Richard Rodger richardrodger.com",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/voxgig/seneca-user-telemetry/issues"
+    "url": "https://github.com/senecajs/seneca-user-telemetry/issues"
   },
-  "homepage": "https://github.com/voxgig/seneca-user-telemetry#readme",
+  "homepage": "https://github.com/senecajs/seneca-user-telemetry#readme",
+  "engines": {
+    "node": ">=24"
+  },
   "dependencies": {
-    "analytics-node": "^3.4.0-beta.1"
+    "@segment/analytics-node": "^3.1.0"
+  },
+  "peerDependencies": {
+    "seneca": "^4.0.0"
   },
   "devDependencies": {
-    "seneca": "plugin",
-    "seneca-basic": "^0.6.0",
-    "seneca-doc": "^2.0.1",
-    "seneca-entity": "^7.0.0",
-    "seneca-plugin-validator": "^0.6.0",
-    "seneca-promisify": "^1.2.0",
-    "@seneca/user": "^4.0.0"
+    "@seneca/doc": "^9.0.0",
+    "@seneca/entity": "^29.0.0",
+    "@seneca/user": "^7.0.0",
+    "prettier": "^3.3.1",
+    "seneca": "^4.0.0",
+    "seneca-plugin-validator": "^0.7.0"
   }
 }
